@@ -42,6 +42,9 @@ def download_tts(text, voice):
         f"{BASE_URL}/generate-audio/status/{job}"
     )
 
+    print("Status:", res.status_code)
+    print("Content-Type:", res.headers.get("content-type"))
+
     if res.headers.get(
         "content-type",
         ""
