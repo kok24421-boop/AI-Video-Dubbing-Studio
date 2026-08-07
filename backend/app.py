@@ -18,8 +18,8 @@ app = Flask(
     static_folder="../frontend/static"
 )
 
-app.config["UPLOAD_FOLDER"] = "backend/uploads"
-app.config["OUTPUT_FOLDER"] = "backend/outputs"
+app.config["UPLOAD_FOLDER"] = "uploads"
+app.config["OUTPUT_FOLDER"] = "outputs"
 app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024 * 1024
 
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
