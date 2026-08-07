@@ -34,48 +34,44 @@ def download_tts(text, voice):
 
     job = r.json()["job_id"]
 
-    while True:
+    for _ in range(60):
 
-        time.sleep(1)
+     time.sleep(1)
 
-        res = requests.get(
-            f"{BASE_URL}/generate-audio/status/{job}"
+    res = requests.get(
+        f"{BASE_URL}/generate-audio/status/{job}"
+    )
+
+    if res.headers.get(
+        "content-type",
+        ""
+    ).startswith("audio/mpeg"):
+
+        temp = tempfile.NamedTemporaryFile(
+            suffix=".mp3",
+            delete=False
         )
 
-        if res.headers.get(
-            "content-type",
-            ""
-        ).startswith("audio/mpeg"):
+        temp.write(res.content)
+        temp.close()
 
-            temp = tempfile.NamedTemporaryFile(
-                suffix=".mp3",
-                delete=False
-            )
+        audio = AudioSegment.from_mp3(temp.name)
 
-            temp.write(res.content)
-            temp.close()
+        silence = detect_leading_silence(
+            audio,
+            silence_threshold=-40,
+            chunk_size=5
+        )
 
-            audio = AudioSegment.from_mp3(
-                temp.name
-            )
+        if silence > 0:
+            audio = audio[silence:]
 
-            silence = detect_leading_silence(
-                audio,
-                silence_threshold=-40,
-                chunk_size=5
-            )
+        audio.export(temp.name, format="mp3")
 
-            if silence > 0:
-                audio = audio[silence:]
+        return temp.name
 
-            audio.export(
-                temp.name,
-                format="mp3"
-            )
+        raise Exception("Crikk API timeout after 60 seconds")
 
-            return temp.name
-
-        time.sleep(1)
 
 def generate_tts(segments, output_file, voice):
 
