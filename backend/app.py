@@ -13,7 +13,7 @@ from services.video import merge_video
 load_dotenv()
 
 app = Flask(
-    _name_,
+    __name__,
     template_folder="../frontend/templates",
     static_folder="../frontend/static"
 )
