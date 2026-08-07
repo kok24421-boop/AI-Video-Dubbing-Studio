@@ -1,9 +1,12 @@
+from pydub import AudioSegment
+from pydub.silence import detect_leading_silence
 import requests
 import subprocess
 import tempfile
 import os
 import time
 from dotenv import load_dotenv
+from pydub import AudioSegment
 
 load_dotenv()
 
