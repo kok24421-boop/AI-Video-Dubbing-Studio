@@ -3,7 +3,5 @@ openai
 python-dotenv
 requests
 moviepy
-openai-whisper
 ffmpeg-python
-torch
 gunicorn
