@@ -1,5 +1,3 @@
-from pydub import AudioSegment
-from pydub.silence import detect_leading_silence
 import requests
 import subprocess
 import tempfile
