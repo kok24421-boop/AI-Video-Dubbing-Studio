@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Dubbing Studio</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎬 AI Video Dubbing Studio</h1>
+    <p>Chinese ➜ Myanmar AI Video Translator</p>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+
+        <div class="upload-box">
+            <input
+    id="videoFile"
+    type="file"
+    name="video"
+    accept="video/*"
+    required>
+    
+        </div>
+
+        <h2>🎤 Voices</h2>
+
+
+<div class="voice-grid">
+
+</div>
+
+<br>
+
+<button
+    id="uploadBtn"
+    type="button"
+    class="generate-btn">
+
+    🚀 Generate Video
+
+</button>
+
+<h2>🎬 Final Video</h2>
+
+<video
+    id="videoPreview"
+    controls
+    style="width:100%;display:none;border-radius:15px;">
+</video>
+
+<br><br>
+
+<a
+    id="downloadBtn"
+    style="display:none"
+    download>
+
+    <button type="button" class="generate-btn">
+        ⬇ Download Video
+    </button>
+
+    <div id="resultBox">
+
+    <video
+        id="videoPreview"
+        controls
+        style="display:none;width:100%;margin-top:20px;border-radius:12px;">
+    </video>
+
+    <br><br>
+
+    <a
+        id="downloadBtn"
+        style="display:none"
+        download>
+
+        <button type="button">
+            ⬇ Download Video
+        </button>
+
+    </a>
+
+</div>
+
+</a>
+
+<div id="progressBox" style="display:none; margin-top:20px;">
+
+    <div style="
+        width:100%;
+        background:#ddd;
+        border-radius:10px;
+        overflow:hidden;">
+
+        <div id="progressBar"
+             style="
+             width:0%;
+             height:20px;
+             background:#0ea5e9;
+             transition:.3s;">
+        </div>
+
+    </div>
+
+    <div id="progressBox" style="display:none; margin-top:15px;">
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+</div>
+
+<p id="status"></p>
+    <p id="status">
+        Waiting...
+    </p>
+
+</div>
+
+</form>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
