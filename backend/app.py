@@ -13,9 +13,9 @@ from services.video import merge_video
 load_dotenv()
 
 app = Flask(
-    __name__,
-    template_folder="../frontend",
-    static_folder="../frontend"
+    _name_,
+    template_folder="../frontend/templates",
+    static_folder="../frontend/static"
 )
 
 app.config["UPLOAD_FOLDER"] = "backend/uploads"
